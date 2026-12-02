@@ -117,7 +117,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnPlay) {
     btnPlay.addEventListener('click', () => {
-      updatePlayState(!isRunning);
+      const willRun = !isRunning;
+      updatePlayState(willRun);
+      if (willRun) {
+        const presetEl = document.getElementById('preset-select');
+        window.GameAnalytics && window.GameAnalytics.start(presetEl ? presetEl.value : 'default');
+      }
     });
   }
 

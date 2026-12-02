@@ -33,6 +33,7 @@ class ControlsManager {
       this.physics.applyCrystallizationKinetics(0.1);
       this.physics.rebuildDiffusionMap();
       this.updateMetricsUI();
+      window.GameAnalytics && window.GameAnalytics.start('regime:' + regimeMode);
     };
 
     if (btnRegimeDilute) btnRegimeDilute.addEventListener('click', () => setRegime('infinite_dilution'));
@@ -45,6 +46,7 @@ class ControlsManager {
         this.physics.resetScenario(e.target.value);
         this.syncSlidersFromPhysics();
         this.updateMetricsUI();
+        window.GameAnalytics && window.GameAnalytics.start(e.target.value);
       });
     }
 
@@ -55,6 +57,7 @@ class ControlsManager {
         const currentPreset = presetSelect ? presetSelect.value : 'default';
         this.physics.resetScenario(currentPreset);
         this.updateMetricsUI();
+        window.GameAnalytics && window.GameAnalytics.start(currentPreset);
       });
     }
 
@@ -643,6 +646,8 @@ class ControlsManager {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    const presetEl = document.getElementById('preset-select');
+    window.GameAnalytics && window.GameAnalytics.complete(presetEl ? presetEl.value : 'default');
   }
 
   syncSlidersFromPhysics() {
